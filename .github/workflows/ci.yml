@@ -1,0 +1,27 @@
+
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -S . -B build
+          cmake --build build
+
+      - name: Run every tool
+        run: |
+          ./build/linuxos
+          ./build/localhost
+          ./build/lprocess
+          ./build/secdisks
+          ./build/softwarenv
